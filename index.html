@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Handmade Hive · Interactive Prototype</title>
+  
+  <!-- External Links -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Project Files -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════ INTERACTIVE BACKGROUND LAYERS ═══════ -->
+<div class="bg-layer">
+  <div class="orb-bg orb-1"></div>
+  <div class="orb-bg orb-2"></div>
+  <div class="orb-bg orb-3"></div>
+  <div class="orb-bg orb-4"></div>
+  <div class="aurora"></div>
+  <div class="aurora aurora-2"></div>
+</div>
+<canvas id="dotGrid"></canvas>
+<div class="grain"></div>
+
+<!-- ═══════ CURSOR & INTERACTION ELEMENTS ═══════ -->
+<div class="cur-dot" id="cDot"></div>
+<div class="cur-ring" id="cRing"></div>
+<div class="touch-ring" id="touchRing"></div>
+<div class="touch-dot" id="touchDot"></div>
+<div class="toast" id="toast"></div>
+
+<!-- ═══════ MAIN APPLICATION ═══════ -->
+<div class="app">
+
+  <!-- Top Navigation Bar -->
+  <nav class="nav">
+    <div class="logo">Handmade<span>Hive</span></div>
+    <div class="nl">
+      <a href="#hero">Home</a>
+      <a href="#download">Download</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Interactive Phone -->
+  <section class="hero" id="hero">
+    <div class="ht">
+      <div class="bdg"><span class="pls"></span> Interactive Prototype</div>
+      <h1>Handcrafted<br>Treasures in<br><span class="gr">Your Pocket</span></h1>
+      <p>Explore the full app experience. Tap products, add to cart, and interact with every screen.</p>
+      <div class="hb">
+        <button class="bg-btn" onclick="document.getElementById('hp').scrollIntoView({behavior:'smooth'})">
+          <i data-lucide="mouse-pointer-click" size="18"></i> Try Now
+        </button>
+      </div>
+    </div>
+
+    <!-- Interactive Phone -->
+    <div class="pw" id="hp">
+      <!-- 3D Rings -->
+      <div class="orb3d"><div class="odt3" style="top:0;left:50%"></div></div>
+      <div class="orb3d"><div class="odt3" style="bottom:0;right:20%"></div></div>
+      <div class="orb3d"></div>
+      
+      <div class="pglow" id="pglow"></div>
+      <div class="prfl"></div>
+      
+      <!-- Floating Labels -->
+      <div class="fl f1" id="fl1"><span class="fd" style="background:var(--amber)"></span>Tap to Navigate</div>
+      <div class="fl f2" id="fl2"><span class="fd" style="background:var(--teal)"></span>Click Products</div>
+      <div class="fl f3" id="fl3"><span class="fd" style="background:var(--orange)"></span>Add to Cart</div>
+      <div class="fl f4" id="fl4"><span class="fd" style="background:var(--violet)"></span>Full Interaction</div>
+
+      <!-- Phone Frame -->
+      <div class="pf">
+        <div class="bpw"></div>
+        <div class="vup"></div>
+        <div class="vdn"></div>
+        <div class="pnotch"><div class="cam"></div></div>
+        
+        <div class="pscr">
+          <!-- Status Bar -->
+          <div class="sbar"><span class="time">9:41</span><span>●●● ◼ ▶</span></div>
+          
+          <!-- Screens Container -->
+          <div class="screens-wrap" id="screensWrap">
+            
+            <!-- Home Screen -->
+            <div class="scr active s-home" id="scr-home">
+              <div class="wl"><small>Good morning ☀️</small><strong>Priya Sharma</strong></div>
+              <div class="sr" onclick="goTo('search')">🔍 Search handmade treasures…</div>
+              
+              <div class="cts" id="homeCats">
+                <div class="cti act"><div class="ctic">🏺<span>Pottery</span></div></div>
+                <div class="cti"><div class="ctic">💎<span>Jewellery</span></div></div>
+                <div class="cti"><div class="ctic">🧵<span>Textiles</span></div></div>
+                <div class="cti"><div class="ctic">🎨<span>Art</span></div></div>
+                <div class="cti"><div class="ctic">🪵<span>Wood</span></div></div>
+              </div>
+              
+              <div class="promo" onclick="goTo('cats')">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=200&fit=crop" alt=""/>
+                <div class="pov">
+                  <h4>Summer Craft Festival 🎉</h4>
+                  <p>Up to 40% off handwoven textiles</p>
+                  <button class="pbtn">Shop Now →</button>
+                </div>
+              </div>
+              
+              <div class="she"><h4>Trending Now</h4><a onclick="goTo('cats')">See all →</a></div>
+              <div class="hs" id="trendingScroll"></div>
+              
+              <div class="she"><h4>New Arrivals</h4><a onclick="goTo('cats')">See all →</a></div>
+              <div class="hs" id="newScroll"></div>
+              <div style="height:1rem"></div>
+            </div>
+
+            <!-- Categories Screen -->
+            <div class="scr s-cats" id="scr-cats">
+              <div class="chd"><h3>Categories</h3><p>Browse by craft type</p></div>
+              <div class="cgrid" id="catGrid"></div>
+              <div class="feat"><h4>Featured Artisans</h4><div class="frow" id="featRow"></div></div>
+            </div>
+
+            <!-- Search Screen -->
+            <div class="scr s-search" id="scr-search">
+              <div class="si">🔍 <input type="text" placeholder="Search handmade treasures…" autofocus/></div>
+              <div class="tr"><h4>🔥 Trending</h4>
+                <div class="tags">
+                  <span class="tag" onclick="showToast('🔍 Blue Pottery')">Blue Pottery</span>
+                  <span class="tag" onclick="showToast('🔍 Madhubani')">Madhubani</span>
+                  <span class="tag" onclick="showToast('🔍 Terracotta')">Terracotta</span>
+                  <span class="tag" onclick="showToast('🔍 Banarasi Silk')">Banarasi Silk</span>
+                </div>
+              </div>
+              <div class="rc"><h4>Recent Searches</h4>
+                <div class="ri" onclick="showToast('🔍 Lambani jewellery')"><i data-lucide="clock" size="14"></i> Lambani jewellery set</div>
+                <div class="ri" onclick="showToast('🔍 Kashmiri shawl')"><i data-lucide="clock" size="14"></i> Kashmiri shawl</div>
+                <div class="ri" onclick="showToast('🔍 Bamboo crafts')"><i data-lucide="clock" size="14"></i> Bamboo crafts</div>
+              </div>
+            </div>
+
+            <!-- Cart Screen -->
+            <div class="scr s-cart" id="scr-cart">
+              <div class="chdr"><h3>My Cart</h3><span class="cbdg" id="cartCount">0</span></div>
+              <div id="cartItems"></div>
+              <div class="cfoot" id="cartFoot" style="display:none">
+                <div class="ctot"><span>Total</span><span id="cartTotal">₹0</span></div>
+                <button class="cbtn" onclick="showToast('✅ Order placed!');cart=[];renderCart()">
+                  <i data-lucide="credit-card" size="16"></i> Checkout
+                </button>
+              </div>
+            </div>
+
+            <!-- Favorites Screen -->
+            <div class="scr s-favs" id="scr-favs">
+              <div class="fhdr"><h3>♥ Favorites</h3></div>
+              <div class="fgrid" id="favsGrid"></div>
+            </div>
+
+            <!-- Profile Screen -->
+            <div class="scr s-prof" id="scr-prof">
+              <div class="phero">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=250&fit=crop" alt=""/>
+                <div class="phov"></div>
+              </div>
+              <div class="pinfo">
+                <div class="pav"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt=""/></div>
+                <h3>Priya Sharma</h3>
+                <div class="loc">📍 Jaipur, Rajasthan</div>
+                <div class="pstats">
+                  <div class="ps"><div class="n">24</div><div class="l">Orders</div></div>
+                  <div class="ps"><div class="n">8</div><div class="l">Favs</div></div>
+                  <div class="ps"><div class="n">320</div><div class="l">Points</div></div>
+                </div>
+              </div>
+              <div class="pactions">
+                <button class="edit" onclick="showToast('Edit profile')">Edit</button>
+                <button class="share" onclick="showToast('Link copied!')">Share</button>
+              </div>
+              <div class="smenu">
+                <div class="smg">
+                  <div class="smgt">Account</div>
+                  <div class="smi" onclick="showToast('Opening orders…')"><span>My Orders</span><i data-lucide="chevron-right" size="14"></i></div>
+                  <div class="smi" onclick="showToast('Opening addresses…')"><span>Addresses</span><i data-lucide="chevron-right" size="14"></i></div>
+                  <div class="smi" onclick="showToast('Opening payments…')"><span>Payment Methods</span><i data-lucide="chevron-right" size="14"></i></div>
+                </div>
+                <div class="smg">
+                  <div class="smgt">Preferences</div>
+                  <div class="smi"><span>Notifications</span><span class="smv">On</span></div>
+                  <div class="smi"><span>Language</span><span class="smv">English</span></div>
+                  <div class="smi"><span>Dark Mode</span><span class="smv">Off</span></div>
+                </div>
+                <button class="logout" onclick="showToast('Logged out')">Log Out</button>
+              </div>
+              <div style="height:1rem"></div>
+            </div>
+
+            <!-- Detail Screen -->
+            <div class="scr s-det" id="scr-detail">
+              <button class="dback" onclick="goBack()">←</button>
+              <button class="dfav" id="detFav" onclick="toggleDetFav()">♡</button>
+              <img class="dimg" id="detImg" src="" alt=""/>
+              <div class="dbody">
+                <h3 id="detName"></h3>
+                <div class="dprices">
+                  <span class="now" id="detPrice"></span>
+                  <span class="was" id="detWas"></span>
+                  <span class="disc" id="detDisc"></span>
+                </div>
+                <div class="dvendor">
+                  <div class="dvav"><img id="detVImg" src="" alt=""/></div>
+                  <div>
+                    <h5 id="detVendor" style="font-size:.72rem;font-weight:600;color:var(--it)"></h5>
+                    <span style="font-size:.65rem;color:var(--im)">★ <span id="detRating"></span> · Verified</span>
+                  </div>
+                </div>
+                <div class="ddesc" id="detDesc"></div>
+              </div>
+              <button class="dadd" onclick="addToCartFromDetail()">
+                <i data-lucide="shopping-bag" size="16"></i> Add to Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation Bar -->
+          <div class="bnv" id="bottomNav">
+            <div class="bni act" onclick="goTo('home')"><i data-lucide="home" size="18"></i>Home</div>
+            <div class="bni" onclick="goTo('cats')"><i data-lucide="grid-3x3" size="18"></i>Categories</div>
+            <div class="bni" onclick="goTo('cart')"><i data-lucide="shopping-bag" size="18"></i>Cart</div>
+            <div class="bni" onclick="goTo('favs')"><i data-lucide="heart" size="18"></i>Favs</div>
+            <div class="bni" onclick="goTo('prof')"><i data-lucide="user" size="18"></i>Me</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee Strip -->
+  <div class="mqw">
+    <div class="mqt">
+      <span class="mqi">MEXICO</span>
+      <span class="mqi">·</span>
+      <span class="mqi">MEXICO</span>
+      <span class="mqi">·</span>
+      <span class="mqi">MEXICO</span>
+      <span class="mqi">·</span>
+      <span class="mqi">MEXICO</span>
+      <span class="mqi">·</span>
+      <span class="mqi">MEXICO</span>
+      <span class="mqi">·</span>
+      <span class="mqi">MEXICO</span>
+      <span class="mqi">·</span>
+      <span class="mqi">MEXICO</span>
+      <span class="mqi">·</span>
+      <span class="mqi">MEXICO</span>
+      <span class="mqi">·</span>
+      <span class="mqi">MEXICO</span>
+      <span class="mqi">·</span>
+      <span class="mqi">MEXICO</span>
+      <span class="mqi">·</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="fl2">Handmade<span>Hive</span></div>
+    <p>© 2026 MEXICO Handmade Hive. Crafted with ♥ for artisans everywhere.</p>
+  </footer>
+
+</div>
+
+<!-- JavaScript Files -->
+<script src="data.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
